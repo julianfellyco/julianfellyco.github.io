@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julian Fellyco — Information Engineer</title>
-<meta name="description" content="Julian Fellyco — Information Engineering graduate. Building efficient systems and solving complex technical problems.">
+<meta name="description" content="Julian Fellyco — Information Engineering graduate. Builds quantitative, mobile, and full-stack tooling. Selected work: Tickline, Daily Research, Lingua Tutor.">
 
 <!-- Open Graph / Social -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Julian Fellyco — Information Engineer">
-<meta property="og:description" content="Information Engineering graduate building efficient systems and solving complex technical problems.">
+<meta property="og:description" content="Information Engineering graduate shipping full-stack, mobile, and quantitative projects end-to-end.">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Julian Fellyco — Information Engineer">
-<meta name="twitter:description" content="Information Engineering graduate building efficient systems and solving complex technical problems.">
+<meta name="twitter:description" content="Information Engineering graduate shipping full-stack, mobile, and quantitative projects end-to-end.">
 <meta name="theme-color" content="#0e0e0c">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,6 +150,29 @@
   .value h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; margin: 16px 0 10px; }
   .value p { color: var(--ink-faint); font-size: 0.95rem; }
 
+  /* PROJECTS */
+  #projects h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 22px; max-width: 720px; }
+  #projects .intro { color: var(--ink-dim); font-size: 1.08rem; max-width: 580px; margin-bottom: 60px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 760px) { .projects { grid-template-columns: 1fr; } }
+  .project { background: var(--bg); padding: 40px; display: flex; flex-direction: column; gap: 14px; transition: background 0.35s ease; }
+  .project:hover { background: #131310; }
+  .project.featured { grid-column: 1 / -1; padding: 56px 48px; gap: 22px; }
+  @media (max-width: 760px) { .project.featured { padding: 40px; } }
+  .project .tag { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); }
+  .project h3 { font-family: var(--serif); font-weight: 400; font-size: 1.55rem; line-height: 1.15; }
+  .project.featured h3 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.01em; max-width: 620px; }
+  .project .desc { color: var(--ink-dim); font-size: 0.98rem; flex: 1; }
+  .project.featured .desc { font-size: 1.1rem; max-width: 580px; color: var(--ink); }
+  .project .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .project .stack span { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); border: 1px solid var(--line); padding: 5px 11px; border-radius: 100px; }
+  .project .link { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; align-self: flex-start; transition: border-color 0.3s, color 0.3s; margin-top: 6px; }
+  .project .link:hover { border-color: var(--accent); color: var(--accent); }
+  .project .link::after { content: " ↗"; }
+  .project .link.muted { color: var(--ink-faint); border-color: transparent; cursor: default; }
+  .project .link.muted:hover { color: var(--ink-faint); border-color: transparent; }
+  .project .link.muted::after { content: ""; }
+
   /* TIMELINE */
   .timeline { display: flex; flex-direction: column; }
   .tl-row { display: grid; grid-template-columns: 150px 1fr; gap: 40px; padding: 34px 0; border-bottom: 1px solid var(--line); transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
@@ -211,6 +234,7 @@
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">Menu</button>
   <div class="links" id="nav-links">
     <a href="#about">About</a>
+    <a href="#projects">Work</a>
     <a href="#journey">Journey</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
@@ -263,6 +287,51 @@
         <h3>Adaptability</h3>
         <p>A fast learner who thrives across new tools, teams, and demanding environments.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-label">Selected Work</div>
+    <h2>Things I've built<br>to learn out loud.</h2>
+    <p class="intro">Personal projects across full-stack web, mobile, and quantitative tooling — each a deliberate attempt to ship something honest and end-to-end.</p>
+
+    <div class="projects">
+      <article class="project featured">
+        <div class="tag">Signature · Quant · Python</div>
+        <h3>Tickline</h3>
+        <p class="desc">A learning-grade quantitative trading framework for research, backtesting, walk-forward analysis, and paper trading. Six-page Streamlit dashboard, 91 passing tests — built for honest research, not blind live deployment.</p>
+        <div class="stack">
+          <span>Python</span><span>Streamlit</span><span>Pandas</span><span>Backtesting</span><span>Walk-forward</span>
+        </div>
+        <a class="link" href="https://github.com/julianfellyco/tickline" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <div class="tag">Mobile · iOS</div>
+        <h3>Daily Research</h3>
+        <p class="desc">A native iOS study companion that delivers one real recent paper a day from arXiv, SSRN, NBER, or top lab blogs — with a plain-English summary and in-app paper viewer.</p>
+        <div class="stack"><span>Expo</span><span>React Native</span><span>arXiv API</span></div>
+        <a class="link" href="https://github.com/julianfellyco/daily-research-ios" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <div class="tag">Mobile · AI</div>
+        <h3>Lingua Tutor</h3>
+        <p class="desc">A standalone mobile language-learning app powered by Claude Haiku. Pick a language and level, then practice through chat, scenarios, grammar fixes, or word of the day.</p>
+        <div class="stack"><span>Expo</span><span>React Native</span><span>Claude API</span></div>
+        <a class="link" href="https://github.com/julianfellyco/vox" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <div class="tag">Mobile · Habit</div>
+        <h3>One Punch — Daily Routine</h3>
+        <p class="desc">Tracks the daily 100 push-ups / 100 sit-ups / 100 squats challenge with a streak counter. Built end-to-end with Expo and React Native.</p>
+        <div class="stack"><span>Expo</span><span>React Native</span></div>
+        <span class="link muted">Personal build</span>
+      </article>
     </div>
   </div>
 </section>
